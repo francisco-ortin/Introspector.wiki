@@ -1,5 +1,3 @@
-# User's manual
-
 [Introspector](https://github.com/francisco-ortin/Introspector) is a general-purpose, 
 language-agnostic tool that provides interactive visualization 
 of any runtime object data structure on the Java platform. Unlike existing tools, 
@@ -13,7 +11,7 @@ not requiring entering debug mode with the corresponding runtime performance ove
 JDPA-based approaches. Introspector has been successfully applied in multiple domains, 
 including software development, education, and scientific research. 
 
-## Features
+# Features
 
 These are the main functionalities provided by [Introspector](https://github.com/francisco-ortin/Introspector):
 
@@ -26,13 +24,13 @@ These are the main functionalities provided by [Introspector](https://github.com
 7. API-based deployment with visual and programmatic support. [Introspector](https://github.com/francisco-ortin/Introspector) is designed as an API that supports both interactive visualization and programmatic usage, making it flexible for diverse types of applications.
 
 
-## Reference documentation
+# Reference documentation
 
 If you are interested in how [Introspector](https://github.com/francisco-ortin/Introspector) was implemented,
 take a look at its architecture[Architecture.md] and the
 [JavaDoc](https://francisco-ortin.github.io/Introspector) documentation generated from its source code.
 
-## Keep reading
+# Keep reading
 
 Next, you can see how to:
 * [Install](Installation) [Introspector](https://github.com/francisco-ortin/Introspector).
