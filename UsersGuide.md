@@ -40,11 +40,11 @@ For each node, the following information is shown:
 If one node is selected, the right part of the window shows the details of the selected node. Namely, it calls its `toString()` method and shows the returned value.
 Just on the toop of the right part, there is a label showing the dynamic type of the selected object, including its package name.
 
+<a id="status-bar"></a>
 ### Status bar
 
 Just on the button of the window, there is a status bar that shows the current status of the application.
 
-<a id="status-bar"></a>
 ![Status bar](imgs/status-bar.png)
 
 This bar is used to show serveral messages for the user. For example, when a [document has been exported](ReportGeneration) or

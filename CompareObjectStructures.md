@@ -8,7 +8,7 @@ This feature is useful to check how the object structure has changed over time.
 
 To compare the structure of two subtrees:
 
-1. Make Introspector visualize at least two trees (see how to do it in [this example](Examples#multiple-trees)).
+1. Make Introspector visualize at least two trees (see an example of how to do it in [this example](Examples#multiple-trees)).
 2. Select the root node of the first subtree you want to compare.
 3. Select the root node of the second subtree you want to compare. Make sure you have exactly two trees selected (use the *unselect node* option of the [contextual menu](UsersGuide#contextual-menu) if you need to unselect a node).
 4. Then you either:
@@ -46,7 +46,8 @@ public class TwoTreesComparisonVisualExample {
 }
 ```
 
-If we select the two trees and press the *compare trees* button, we will see the differences between the two trees highlighted in red:
+If we select the two trees and press the *compare trees* button, we will see the differences between the 
+two trees highlighted in red (if they have the same structure, it is indicated in the [status bar](UsersGuide#status-bar)):
 
 ![Tree comparion](imgs/example-same-tree-comparison.png)
 
