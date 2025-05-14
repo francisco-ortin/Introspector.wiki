@@ -6,6 +6,10 @@
 
 [First example](FirstExample)
 
+[User's guide](UsersGuide)
+
+[Examples](Examples)
+
 [Report generation](ReportGeneration)
 
 [Source code and language agnostic](SourceCodeAndLanguageAgnostic)
