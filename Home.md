@@ -17,7 +17,7 @@ including software development, education, and scientific research.
 These are the main functionalities provided by Introspector:
 
 1. [Runtime visualization of object structures](UsersGuide). By passing the root object, Introspector dynamically visualizes the real-time memory representation of any tree or graph-based object structure.
-2. [Structural comparison](CompareObjectStructures.md). Introspector provides an automated method for comparing two (sub)trees within data structures. It also supports tracking changes in a single structure across different execution points by creating deep clones when necessary.
+2. [Structural comparison](CompareObjectStructures). Introspector provides an automated method for comparing two (sub)trees within data structures. It also supports tracking changes in a single structure across different execution points by creating deep clones when necessary.
 3. [Language agnostic](SourceCodeandLanguageAgnostic). Introspector is independent of specific programming languages. It works with any language compiled for the Java platform, enabling users to inspect how a compiler or interpreter translates language abstractions into Java objects.
 4. [Report generation](ReportGeneration). All runtime object structure information can be exported as text or HTML files for further analysis, including searching or processing with other tools. The results of tree comparison can also be generated in text and HTML formats.
 5. [No source code required](SourceCodeandLanguageAgnostic). Since Introspector operates at the Java platform level, it does not require access to the application’s source code.
@@ -28,7 +28,7 @@ These are the main functionalities provided by Introspector:
 # Reference documentation
 
 If you are interested in how [Introspector](https://github.com/francisco-ortin/Introspector) was implemented,
-take a look at its architecture[Architecture.md] and the
+take a look at its architecture[Architecture] and the
 [JavaDoc](https://francisco-ortin.github.io/Introspector) documentation generated from its source code.
 
 # Keep reading
@@ -37,6 +37,9 @@ Next, you can see how to:
 * [Install](Installation) [Introspector](https://github.com/francisco-ortin/Introspector).
 * [Compile](Compilation) it from its source code.
 * [Run](FirstExample) your first example.
+* [Learn](UsersGuide) how to use the main features of Introspector.
+* [See](Examples) some examples of how to use it.
+* [Explore](Architecture) its architecture.
 * [Generate](ReportGeneration) reports.
 * [Compare](CompareObjectStructures) object structures.
 * [Use](SourceCodeAndLanguageAgnostic) it in a language-agnostic way and/or without the application's source code.

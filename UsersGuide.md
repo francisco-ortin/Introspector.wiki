@@ -1,7 +1,7 @@
 # Introspector user's guide
 
 We will describe the main features of Introspector in this document. For that purpose, we will use the 
-example `IntrospectorDemo` included in the `examples` package and described [here](FirstExample.md).
+example `IntrospectorDemo` included in the `examples` package and described [here](FirstExample).
 
 ## Main window
 

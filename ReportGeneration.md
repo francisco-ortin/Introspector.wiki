@@ -11,6 +11,8 @@ To generate a report for a subtree:
    * Click on the *export to HTML* or *export to text* buttons in the [toolbar](UsersGuide#tool-bar).
    * Right-click on the selected node and select either *export to HTML* or *export to text* from the [contextual menu](UsersGuide#contextual-menu).
 
+In the first step, if now tree is selected, the whole tree is exported.
+
 ## Programmatic report generation
 
 Introspector can also be used as an API to save runtime object structures
