@@ -1,0 +1,1 @@
+Copyright (c) [Francisco Ortin](https://reflection.uniovi.es/ortin/), [Computational Reflection Research Group](https://www.reflection.uniovi.es/), [University of Oviedo](https://www.uniovi.es/en/).
