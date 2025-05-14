@@ -1,30 +1,22 @@
-# 📚 Project Wiki
-
 - [Home](Home)
-- [Getting Started](Getting-Started)
 - [Installation](Installation)
-- [Usage Guide](Usage-Guide)
+- [Compilation](Compilation)
+- [First example](FirstExample)
+- [Report generation](ReportGeneration) 
+- [Source code and language agnostic](SourceCodeAndLanguageAgnostic)
+- [Compare object structures](CompareObjectStructures)
 
----
 
-## 🚀 Features
+[Home](Home)
 
-- [Feature A](Feature-A)
-- [Feature B](Feature-B)
-- [Feature C](Feature-C)
+[Installation](Installation)
 
----
+[Compilation](Compilation)
 
-## 🛠️ Developer Docs
+[First example](FirstExample)
 
-- [API Reference](API-Reference)
-- [Contributing](Contributing)
-- [Changelog](Changelog)
-- [FAQ](FAQ)
+[Report generation](ReportGeneration)
 
----
+[Source code and language agnostic](SourceCodeAndLanguageAgnostic)
 
-## 🔗 External Resources
-
-- [Official Website](https://example.com)
-- [Support](Support)
+[Compare object structures](CompareObjectStructures)
