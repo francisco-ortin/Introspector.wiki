@@ -8,7 +8,7 @@ This feature is useful to check how the object structure has changed over time.
 
 To compare the structure of two subtrees:
 
-1. Make Introspector visualize at least two trees (see an example of how to do it in [this example](Examples#multiple-trees)).
+1. Make Introspector visualize at least two trees (see an example of how to do it in [this code](Examples#multiple-trees)).
 2. Select the root node of the first subtree you want to compare.
 3. Select the root node of the second subtree you want to compare. Make sure you have exactly two trees selected (use the *unselect node* option of the [contextual menu](UsersGuide#contextual-menu) if you need to unselect a node).
 4. Then you either:
@@ -51,14 +51,13 @@ two trees highlighted in red (if they have the same structure, it is indicated i
 
 ![Tree comparion](imgs/example-same-tree-comparison.png)
 
-
 ## Programmatic tree comparison
 
 Introspector can also be used as an API to compare two object structures programmatically. 
 The result of the comparison is stored in an HTML or text file. Both tree structures are stored in two output files, similar to the [report generation](ReportGeneration) process.
 In text files, modified, added, and deleted nodes are marked with `**`; while in HTML files, they are displayed in red.
 
-The following code is the `TwoTreesComparisonProgrammaticExample` that compares two different trees:
+The following code is the `TwoTreesComparisonAPIExample` that compares two different trees:
 
 ``` Java
 package examples;
@@ -76,6 +75,7 @@ public class TwoTreesComparisonAPIExample {
 		RootClass tree2 = new RootClass();
 		tree2.color = Color.blue; // Change the color of the root node
 		tree2.stringChildren.set(4, "new value"); // change the value of one array element
+		tree2.stringChildren.add("new child"); // add a new child
 		tree2.integerChild = -1; // Change the integer child
 		tree2.personRecord = new Person(12, "Francisco", "Soler", Map.of("One", 1, "Two", 2)); // Change the person record
 
@@ -93,8 +93,79 @@ public class TwoTreesComparisonAPIExample {
 }
 ``` 
 
+We can see how differences are highlighted in the text output files with the characters `**`: 
 
-The following code is the `TwoTreesComparisonProgrammaticExample` that compares the same tree in two different points of execution:
+```text
+Tree1 (RootClass): Root node.
+|- **color** (Color): red.
+|- childNode (Node): Child1.
+|  |- name (String): Child1.
+|- **stringChildren** (ArrayList): [StrChild2, StrChild3, StrChild4, StrChild5, StrChild6, StrChild7, StrChild8, StrChild9, StrChild10].
+|  |- stringChildren[0] (String): StrChild2.
+|  |- stringChildren[1] (String): StrChild3.
+|  |- stringChildren[2] (String): StrChild4.
+|  |- stringChildren[3] (String): StrChild5.
+|  |- **stringChildren[4]** (String): StrChild6.
+|  |- stringChildren[5] (String): StrChild7.
+|  |- stringChildren[6] (String): StrChild8.
+|  |- stringChildren[7] (String): StrChild9.
+|  |- stringChildren[8] (String): StrChild10.
+|- **integerChild** (Integer): 11.
+|- personRecord (Person): Person[id=12, firstName=Francisco, lastName=Ortin, anything=null].
+|  |- id (Integer): 12.
+|  |- firstName (String): Francisco.
+|  |- **lastName** (String): Ortin.
+|  |- **anything** (Object): null.
+```
+
+```text
+Tree2 (RootClass): Root node.
+|- **color** (Color): blue.
+|- childNode (Node): Child1.
+|  |- name (String): Child1.
+|- **stringChildren** (ArrayList): [StrChild2, StrChild3, StrChild4, StrChild5, new value, StrChild7, StrChild8, StrChild9, StrChild10, new child].
+|  |- stringChildren[0] (String): StrChild2.
+|  |- stringChildren[1] (String): StrChild3.
+|  |- stringChildren[2] (String): StrChild4.
+|  |- stringChildren[3] (String): StrChild5.
+|  |- **stringChildren[4]** (String): new value.
+|  |- stringChildren[5] (String): StrChild7.
+|  |- stringChildren[6] (String): StrChild8.
+|  |- stringChildren[7] (String): StrChild9.
+|  |- stringChildren[8] (String): StrChild10.
+|  |- **stringChildren[9]** (String): new child.
+|- **integerChild** (Integer): -1.
+|- personRecord (Person): Person[id=12, firstName=Francisco, lastName=Soler, anything={One=1, Two=2}].
+|  |- id (Integer): 12.
+|  |- firstName (String): Francisco.
+|  |- **lastName** (String): Soler.
+|  |- **anything** (MapN): {One=1, Two=2}.
+|  |  |- anything[One] (Integer): 1.
+|  |  |- anything[Two] (Integer): 2.
+```
+
+A similar view is produced in the HTML output files, where the differences are highlighted in red:
+
+![HTML tree 1](imgs/example-html-tree1.png)
+
+![HTML tree 2](imgs/example-html-tree2.png)
+
+
+### Comparison algorithm
+
+In order to consider two nodes as equal, the following conditions must be satisfied:
+
+1. They must have the exact same type (their `Class` objects are compared with the `==` operator).
+2. Their values must be equal (the `equals` method is used to compare the values).
+
+The string returned by the `toString` method of the objects is not used to compare the values of the nodes.
+
+In this way, when a node is modified, added, or deleted, the comparison algorithm will detect the change 
+and highlight it in the output files. Notice that addition and deletion is only allowed for collections 
+(e.g., lists, sets and maps) because Java does not provide intercession, and hence the structure
+of the objects cannot be modified at runtime (fields cannot be added or removed).
+
+
 
 ## Tree comparion over time
 
@@ -160,6 +231,9 @@ The `tree1` variable is a deep clone of the `list` variable that stores the obje
 The `tree1` variable is passed to the `IntrospectorView` constructor, which is responsible for displaying the object structure.
 Then, the `array` variable is modified and the `list` variable is added to the view via `addTree`. In this way, 
 the same tree can be compared at two different points of execution.
+
+![Tree comparion over time](imgs/example-tree-comparison-over-time.png)
+
 
 Do you fancy taking a look at an example showing that Introspector is [source-code and language agnostic](SourceCodeAndLanguageAgnostic)?
 

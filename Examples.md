@@ -108,7 +108,7 @@ This is the output of the previous program:
 
 
 
-<a id="multiple-trees"></a>
+<a id="cycles"></a>
 ## Cycles
 
 When expanding all the nodes of a tree and generating HTML and text representation of object structures,
@@ -126,13 +126,21 @@ import introspector.view.IntrospectorView;
 public class CycleExample {
 	
 	public static void main(String... args) {
+		// We visualize the tree (click no expand all the nodes to see how cycles are controlled)
 		IntrospectorModel model = new IntrospectorModel("Root", new Root());
 		new IntrospectorView("Tree", model);
+		// We write the tree in different formats (with allInfo=true to see the cycle information with <revisited node> tags)
+		Introspector.writeTreeAsTxt(model, "Tree", "out/output.txt", true);
+		Introspector.writeTreeAsHtml(model, "Tree", "out/output.html", true);
 	}
 
-	static class NodeA { public  NodeB b; }
+	static class NodeA {
+		public  NodeB b;
+	}
 
-	static class NodeB { public  NodeC c; }
+	static class NodeB {
+		public  NodeC c;
+	}
 
 	static class NodeC {
 		// cycle
@@ -141,7 +149,6 @@ public class CycleExample {
 
 	static class Root {
 		private final NodeA a;
-
 		Root() {
 			this.a = new NodeA();
 			this.a.b = new NodeB();
@@ -152,13 +159,98 @@ public class CycleExample {
 }
 ```
 
-We can see how NodeA is linked to NodeB and NodeB is linked to NodeA, creating a cycle in the object structure.
+We can see how `NodeA` is linked to `NodeB` and `NodeB` is linked to `NodeA`, creating a cycle in the object structure.
 When we press the *expand all the nodes* button, we can see how the cycle is detected 
 Introspector stops expanding the nodes in the cycle:
 
 ![Example cycle](imgs/example-cycle.png)
 
-DECIR CÓMO MOSTRAMOS LOS CICLOS EN HTML Y TXT
+When the `allInfo` parameter is set to `true` upon HTML or text file generation, 
+the cycle is shown in the output files with the `<revisited node>` tag and that node is no longer expanded:
+
+``` text
+Tree (Root): examples.CycleExample$Root@6fb0d3ed.
+|- a (NodeA): examples.CycleExample$NodeA@6dde5c8c.
+|  |- b (NodeB): examples.CycleExample$NodeB@3b94d659.
+|  |  |- c (NodeC): examples.CycleExample$NodeC@24b1d79b.
+|  |  |  |- a (NodeA) <revisited node>: examples.CycleExample$NodeA@6dde5c8c.
+```
+
+<a id="alias"></a>
+## Alias references
+
+An *alias* reference is a reference to an object that is already in the tree. 
+Again, this may occur when the object structure is a graph.  
+
+The way Introspector handles cycles is by storing the memory addresses of the nodes already visited.
+When the *exapand all the nodes* button is pressed and a node is revisited, it is not opened again.
+Likewise, when the `allInfo` parameter is set to `true` upon HTML or text file generation,
+the alias is shown in the output files with the `<revisited node>` tag and that node is no longer expanded.
+
+We provide an example in `AliasExample`:
+
+``` Java
+package examples;
+
+import introspector.Introspector;
+import introspector.model.IntrospectorModel;
+import introspector.view.IntrospectorView;
+
+public class AliasExample {
+	
+	public static void main(String... args) {
+		// We visualize the tree (click no expand all the nodes to see how alias references are controlled)
+		IntrospectorModel model = new IntrospectorModel("Root", new Root());
+		new IntrospectorView("Tree", model);
+		// We write the tree in different formats (with allInfo=true to see the alias nodes tagged with <revisited node>)
+		Introspector.writeTreeAsTxt(model, "Tree", "out/output.txt", true);
+		Introspector.writeTreeAsHtml(model, "Tree", "out/output.html", true);
+	}
+
+	static class NodeA {
+		public NodeB b1;
+		public NodeB b2;  // alias; this NodeB will be the same as b1
+	}
+
+	static class NodeB {
+		public  NodeC c;
+	}
+
+	static class NodeC {
+		public String value = "NodeC";
+	}
+
+	static class Root {
+		private final NodeA a;
+
+		Root() {
+			this.a = new NodeA();
+			NodeB alias = new NodeB();
+			alias.c = new NodeC();
+			this.a.b1 = this.a.b2 = alias;  // alias: we make this.a.b1 and this.a.b2 point to the same NodeB
+		}
+	}
+}
+```
+
+In the example, `NodeA` has two references to `NodeB`, `b1` and `b2`, which point to the same object structure.
+When we press the *expand all the nodes* button, we can see how the alias is detected and expanded only once:
+
+![Example alias](imgs/example-alias.png)
+
+As with cycles, when the `allInfo` parameter is set to `true` upon HTML or text file generation,
+the alias is shown in the output files with the `<revisited node>` tag and that node is no longer expanded:
+
+``` text
+Tree (Root): examples.AliasExample$Root@6fb0d3ed.
+|- a (NodeA): examples.AliasExample$NodeA@6dde5c8c.
+|  |- b1 (NodeB): examples.AliasExample$NodeB@3b94d659.
+|  |  |- c (NodeC): examples.AliasExample$NodeC@24b1d79b.
+|  |  |  |- value (String): NodeC.
+|  |- b2 (NodeB) <revisited node>: examples.AliasExample$NodeB@3b94d659.
+```
+
+
 
 ## Report generation and object structure comparison
 
