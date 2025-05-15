@@ -28,7 +28,7 @@ These are the main functionalities provided by Introspector:
 # Reference documentation
 
 If you are interested in how [Introspector](https://github.com/francisco-ortin/Introspector) was implemented,
-take a look at its architecture[Architecture] and the
+take a look at its architecture[Architecture](Architecture) and the
 [JavaDoc](https://francisco-ortin.github.io/Introspector) documentation generated from its source code.
 
 # Keep reading
