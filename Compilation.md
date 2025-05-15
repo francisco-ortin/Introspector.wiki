@@ -1,6 +1,6 @@
 # Compilation of Introspector
 
-You can compile Introspector using either maven or the Java compiler. 
+You can compile Introspector using either Maven or the Java compiler. 
 First, you need to download its source code.
 
 ## Download the source code
@@ -20,21 +20,21 @@ This will create a local copy of the repository on your machine in the `Introspe
 ### Download the zip file
 
 Go to the [GitHub repository](https://github.com/francisco-ortin/Introspector), click on the green **Code** button, and select **Download ZIP**.
-This will download a zip file containing the source code. Uncompress the zip file to extract the source code in an `Introspector` directory.
+This will download a zip file containing the source code. Uncompress the zip file to extract the source code into an `Introspector` directory.
 
 ## Compiling the source code
 
-### Using maven
+### Using Maven
 
-To compile Introspector using maven, you need to have [maven](https://maven.apache.org/download.cgi) 
-installed on your machine. Make sure you have maven included in your PATH environment variable.
+To compile Introspector using Maven, you need to have [Maven](https://maven.apache.org/download.cgi) 
+installed on your machine. Make sure you have Maven included in your PATH environment variable.
 Then, navigate to the `Introspector` directory and run the following command:
 
 ```bash
 mvn clean install
 ```
 
-This will compile the source code, run the tests, and package the application into a `introspector-x.y.z.jar` file.
+This will compile the source code, run the tests, and package the application into an `introspector-<version-number>.jar` file.
 
 ### Using the Java compiler
 
@@ -61,7 +61,7 @@ If you want to generate a JAR file, you can use the following command:
     jar cvf introspector.jar introspector/*.class examples/*.class
 ```
 
-This will create a `introspector.jar` file containing all the compiled classes.
+This will create an `introspector.jar` file containing all the compiled classes.
 
 # First example
 

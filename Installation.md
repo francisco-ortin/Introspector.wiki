@@ -9,9 +9,9 @@ The fastest way to install Introspector is to download its binary `.jar` distrib
 
 # Use the JAR file
 
-Then have to create your [first example](FirstExample) application using Instrocpector in 
+Then you can create your [first example](FirstExample) application using Introspector in 
 [any application compiled for the Java platform](SourceCodeAndLanguageAgnostic).
-That is, you can use any JVM-compiled such as Java, Scala, Kotlin, Groovy, Clojure, etc.
+That is, you can use any JVM-compiled such as Java, Scala, Kotlin, Groovy, or Clojure.
 
 For example, if you want to compile a `Hello.java` that uses Introspector, you can do it as follows  from the command line prompt:
 

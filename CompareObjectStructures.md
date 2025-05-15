@@ -13,7 +13,7 @@ To compare the structure of two subtrees:
 3. Select the root node of the second subtree you want to compare. Make sure you have exactly two trees selected (use the *unselect node* option of the [contextual menu](UsersGuide#contextual-menu) if you need to unselect any node).
 4. Then you either:
     * Click on the *compare trees* button in the [toolbar](UsersGuide#tool-bar).
-    * Right-click select *compare trees* from the [contextual menu](UsersGuide#contextual-menu).
+    * Right-click and select *compare trees* from the [contextual menu](UsersGuide#contextual-menu).
 
 The following code is an excerpt of `TwoTreesComparisonVisualExample` that compares two trees:
 
@@ -154,7 +154,7 @@ A similar view is produced in the HTML output files, where differences are highl
 
 ### Comparison algorithm
 
-Introspector considers two nodes as equal when the two following conditions are met:
+Introspector considers two nodes as equal when the following two conditions are met:
 
 1. They must have the exact same type (their `Class` objects are compared with the `==` operator).
 2. Their values must be equal (the `equals` method is used to compare the values).
@@ -162,8 +162,8 @@ Introspector considers two nodes as equal when the two following conditions are 
 The string returned by the `toString` method of the objects is not used to compare the values of the nodes.
 
 In this way, when a node is modified, added, or deleted, the comparison algorithm will detect the change 
-and highlight it in the output files. Notice that addition and deletion is only allowed for collections 
-(e.g., lists, sets and maps) because Java does not provide intercession, i.e., the structure
+and highlight it in the output files. Notice that addition and deletion are only allowed for collections 
+(e.g., lists, sets, and maps) because Java does not provide intercession, i.e., the structure
 of the objects cannot be modified at runtime (fields cannot be added or removed).
 
 ### Cycles and aliases
@@ -175,7 +175,7 @@ while traversing two object structures. In this way, when a cycle or alias is de
 comparison of those nodes is not performed, returning the previously stored results.
 
 
-## Tree comparion over time
+## Tree comparison over time
 
 Introspector shows the object structure in real-time. This means that if you modify the object structure,
 the changes are reflected in the tree representation. However, the user may want to compare the same object structure at two different points of execution.
@@ -235,9 +235,9 @@ public class SameTreeComparisonOverTimeExample {
 }
 ```
 
-The `tree1` variable is a deep clone of the `list` variable that stores the object structure at a certain point of execution (cloning is achieved by passing `true` as the third paramater to the `IntrospercorModel` constructor).
+The `tree1` variable is a deep clone of the `list` variable that stores the object structure at a certain point of execution (cloning is achieved by passing `true` as the third parameter to the `IntrospectorModel` constructor).
 The `tree1` variable is passed to the `IntrospectorView` constructor, which is responsible for displaying the object structure.
-Then, the `array` variable is modified and the `list` variable is added to the view via `addTree`. In this way, 
+Then, the `array` variable is modified, and the `list` variable is added to the view via `addTree`. In this way, 
 the same tree can be compared at two different points of execution, showing that one value in the array has been changed.
 
 ![Tree comparion over time](imgs/example-tree-comparison-over-time.png)

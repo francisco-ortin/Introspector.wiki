@@ -1,6 +1,6 @@
 # Report generation
 
-Introspector can generate reports in both text and HTML formats for the later analysis, both visually and programmatically.
+Introspector can generate reports in both text and HTML formats for later analysis, both visually and programmatically.
 
 ## Visual report generation
 
@@ -31,5 +31,9 @@ To create a short report, you can use the fourth `allInfo` parameter upon invoca
     Introspector.writeTreeAsTxt(rootObject, "Tree", "out/output.txt", false);
     Introspector.writeTreeAsHtml(rootObject, "Tree", "out/output.html", false);
 ``` 
+
+Report generation has to deal with [cycles](Examples#cycles) and [alias](Examples#alias) references, as mentioned on the [examples](Examples) page.
+
+## Object structure comparsion
 
 You can take a look at how two different [subtrees can be compared](CompareObjectStructures) using Introspector, both visually and programmatically.

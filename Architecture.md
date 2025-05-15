@@ -13,7 +13,7 @@ This architecture allows new features to be integrated with minimal impact on ex
 
 The following packages comprise the different elements of the MVC pattern:
 
-* The `view` package provides all visualization features, rendering object structures and enabling interactive 
+* The `view` package provides all visualization features, rendering object structures, and enabling interactive 
 comparisons in a user-friendly manner. Its main class, `IntrospectorView`, serves as the façade for
 visualization configuration.
 
@@ -48,4 +48,4 @@ in the figure above for the sake of readability, due to their non-functional nat
 
 ## More detailed documentation
 
-The full class documentation can be consulted in the [documentation webpage](https://francisco-ortin.github.io/Introspector)
+The full class documentation can be consulted on the [documentation webpage](https://francisco-ortin.github.io/Introspector)

@@ -111,7 +111,7 @@ This is the output of the previous program:
 <a id="cycles"></a>
 ## Cycles
 
-When expanding all the nodes of a tree and generating HTML and text representation of object structures,
+When expanding all the nodes of a tree and generating HTML and text representations of object structures,
 Introspector has to deal with cycles in the object structure, since object structures are actually graphs.
 For this reason, Introspector detects cycles in the object structure.
 
@@ -160,13 +160,13 @@ public class CycleExample {
 ```
 
 We can see how `NodeA` is linked to `NodeB` and `NodeB` is linked to `NodeA`, creating a cycle in the object structure.
-When we press the *expand all the nodes* button, we can see how the cycle is detected 
+When we press the *expand all the nodes* button, we can see how the cycle is detected and
 Introspector stops expanding the nodes in the cycle:
 
 ![Example cycle](imgs/example-cycle.png)
 
 When the `allInfo` parameter is set to `true` upon HTML or text file generation, 
-the cycle is shown in the output files with the `<revisited node>` tag and that node is no longer expanded:
+the cycle is shown in the output files with the `<revisited node>` tag, and that node is no longer expanded:
 
 ``` text
 Tree (Root): examples.CycleExample$Root@6fb0d3ed.
@@ -183,9 +183,9 @@ An *alias* reference is a reference to an object that is already in the tree.
 Again, this may occur when the object structure is a graph.  
 
 The way Introspector handles cycles is by storing the memory addresses of the nodes already visited.
-When the *exapand all the nodes* button is pressed and a node is revisited, it is not opened again.
+When the *expand all the nodes* button is pressed and a node is revisited, it is not opened again.
 Likewise, when the `allInfo` parameter is set to `true` upon HTML or text file generation,
-the alias is shown in the output files with the `<revisited node>` tag and that node is no longer expanded.
+the alias is shown in the output files with the `<revisited node>` tag, and that node is no longer expanded.
 
 We provide an example in `AliasExample`:
 
@@ -239,7 +239,7 @@ When we press the *expand all the nodes* button, we can see how the alias is det
 ![Example alias](imgs/example-alias.png)
 
 As with cycles, when the `allInfo` parameter is set to `true` upon HTML or text file generation,
-the alias is shown in the output files with the `<revisited node>` tag and that node is no longer expanded:
+the alias is shown in the output files with the `<revisited node>` tag, and that node is no longer expanded:
 
 ``` text
 Tree (Root): examples.AliasExample$Root@6fb0d3ed.
@@ -256,7 +256,7 @@ Tree (Root): examples.AliasExample$Root@6fb0d3ed.
 
 Introspector allows you to generate reports of the object structure in HTML or text format.
 It also allows you to compare two object structures and generate a report of the differences between them.
-In the following pages, you can see examples about [report generation](ReportGeneration) 
+In the following pages, you can see examples of [report generation](ReportGeneration) 
 and [object structure comparison](CompareObjectStructures).
 
-
+Perhaps, you'd rather take a look at its [Architecture](Architecture) to see how Introspector works internally.

@@ -9,8 +9,8 @@ This provides two main benefits:
 ## Example in Kotlin
 
 The following example shows a simple Kotlin API to parse arithmetic expressions and build an Abstract Syntax Tree (AST)
-representing that expression. The main function in the API is `parseArithmeticExpression`
-that receives a string with the expression and returns an `Expression` object representing the AST.
+representing that expression. The main function in the API is `parseArithmeticExpression`,
+which receives a string with the expression and returns an `Expression` object representing the AST.
 
 Its source code is included in the `ExpressionParser.kt` file of the `examples.kotlin` package
 included in the repository:
@@ -200,7 +200,7 @@ This command compiles the `KotlinASTExample.java` file and generates a `KotlinAS
 ## Visualizing the object structure from Java, calling the Kotlin parser without accessing its source code
 
 Finally, you can visualize the AST object structure for the `1.1+2.2*-3` expression by running 
-the Java program the following way (recall using `;` in Windows):
+the Java program in the following way (recall using `;` in Windows):
 
 ```bash
 java -cp expression-parser.jar:introspector-1.3.1.jar:. examples.kotlin.KotlinASTExample
