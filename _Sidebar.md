@@ -14,8 +14,6 @@
 
 [Report generation](ReportGeneration)
 
-[Source code and language agnostic](SourceCodeAndLanguageAgnostic)
-
 [Compare object structures](CompareObjectStructures)
 
 [Language and source-code agnostic](SourceCodeandLanguageAgnostic)
