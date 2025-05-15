@@ -7,6 +7,7 @@ The fastest way to install Introspector is to download its binary `.jar` distrib
 3. Download the last `.jar` file from the *Assets* section.
 4. (Optionally) Add the `.jar` file to your classpath.
 
+<a id="use-jar"></a>
 # Use the JAR file
 
 Then you can create your [first example](FirstExample) application using Introspector in 

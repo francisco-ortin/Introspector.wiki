@@ -21,8 +21,8 @@ These are the main functionalities provided by Introspector:
 3. [Language agnostic](SourceCodeandLanguageAgnostic). Introspector is independent of specific programming languages. It works with any language compiled for the Java platform, enabling users to inspect how a compiler or interpreter translates language abstractions into Java objects.
 4. [Report generation](ReportGeneration). All runtime object structure information can be exported as text or HTML files for further analysis, including searching or processing with other tools. The results of the tree comparison can also be generated in text and HTML formats.
 5. [No source code required](SourceCodeandLanguageAgnostic). Since Introspector operates at the Java platform level, it does not require access to the application’s source code.
-6. Lightweight runtime software visualization. Introspector can be integrated into any Java platform application via its JAR file. Unlike JDPA-based approaches, it does not require running applications in debug mode, preventing significant performance slowdowns.
-7. API-based deployment with visual and programmatic support. Introspector is designed as an API that supports both interactive visualization and programmatic usage, making it flexible for diverse types of applications.
+6. [Lightweight](Installation#use-jar) runtime software visualization. Introspector can be integrated into any Java platform application via its JAR file. Unlike JDPA-based approaches, it does not require running applications in debug mode, preventing significant performance slowdowns.
+7. API-based deployment with [visual](UsersGuide) and [programmatic](ReportGeneration#programmatic) support. Introspector is designed as an API that supports both interactive visualization and programmatic usage, making it flexible for diverse types of applications.
 
 
 # Reference documentation
