@@ -9,8 +9,8 @@ This provides two main benefits:
 ## Example in Kotlin
 
 The following example shows a simple Kotlin API to parse arithmetic expressions and build an Abstract Syntax Tree (AST)
-representing the expression. The main function in the API is `parseArithmeticExpression`
-that receives a string with the expression and returns an `Expression` object that represents the AST.
+representing that expression. The main function in the API is `parseArithmeticExpression`
+that receives a string with the expression and returns an `Expression` object representing the AST.
 
 Its source code is included in the `ExpressionParser.kt` file of the `examples.kotlin` package
 included in the repository:
@@ -148,7 +148,7 @@ class Parser(private val input: String) {
 
 ## Generating a JAR file
 
-The previous Kotlin parser can be compiled and packaged into a JAR.
+The previous Kotlin parser can be compiled and packaged into a JAR file.
 Make sure you have the [Kotlin compiler installed](https://kotlinlang.org/docs/command-line.html) and available in your PATH.
 Then, run the following command in the directory where the `ExpressionParser.kt` file is located:
 
@@ -171,6 +171,7 @@ package examples.kotlin;
 
 import introspector.model.IntrospectorModel;
 import introspector.view.IntrospectorView;
+
 public class KotlinASTExample {
     public static void main(String[] args) {
         Expression ast = ExpressionParserKt.parseArithmeticExpression("1.1 + 2.2 * -3");
@@ -181,11 +182,11 @@ public class KotlinASTExample {
 ```
 
 Now, place in the same directory the following files:
-1. `expression-parser.jar` (the JAR file generated in the previous step).
-2. `introspector-<version>.jar` (the JAR file of Introspector).
-3. The previous `KotlinASTExample.java` file.
+1. `expression-parser.jar` (the JAR file generated in the previous step with the Kotlin parser).
+2. `introspector-<version>.jar` (the binary JAR file of Introspector).
+3. The previous `KotlinASTExample.java` source file.
 
-Notice that you do not need to include the Kotlin source code (i.e., ExpressionParser.kt) in the same directory.
+Notice that you do not need to include the Kotlin source code (i.e., `ExpressionParser.kt`) in the same directory.
 
 Then, compile the Java program using the following command (use `:` in Linux and macOS, and `;` in Windows):
 
@@ -193,16 +194,16 @@ Then, compile the Java program using the following command (use `:` in Linux and
 javac -cp expression-parser.jar:introspector-1.3.1.jar:. KotlinASTExample.java -d .
 ```
 
-This command compiles the `KotlinASTExample.java` file and generates a `KotlinASTExample.class` file in the 
+This command compiles the `KotlinASTExample.java` file and generates a `KotlinASTExample.class` binary file in the 
 `examples/kotlin` subdirectory.
 
 ## Visualizing the object structure from Java, calling the Kotlin parser without accessing its source code
 
 Finally, you can visualize the AST object structure for the `1.1+2.2*-3` expression by running 
-the Java program, the following way:
+the Java program the following way (recall using `;` in Windows):
 
 ```bash
-java -cp expression-parser.jar;introspector-1.3.1.jar;. examples.kotlin.KotlinASTExample
+java -cp expression-parser.jar:introspector-1.3.1.jar:. examples.kotlin.KotlinASTExample
 ```
 
 Introspector is shown, visualizing the object structure of the AST generated in Kotlin, 
@@ -212,5 +213,6 @@ without accessing its source code:
 ![Kotlin AST](imgs/example-kotlin.png)
 
 Notice that, in the previous execution, the source code of neither the Kotlin parser nor 
-the Java application was used by Introspector.
+the Java application was used by Introspector. 
+This is a benefit of using reflection at the Java platform level.
 
